@@ -1,0 +1,16 @@
+{
+  "name": "lsu-sports-app",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'Static site \u2013 no build step'",
+    "start": "netlify dev"
+  },
+  "dependencies": {
+    "@sendgrid/mail": "^8.1.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.21.0"
+  }
+}

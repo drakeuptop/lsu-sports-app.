@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LSU Sports</title>
+  <meta name="theme-color" content="#461D7C" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="header">
+    <img src="assets/lsu-header-logo.jpeg" class="header-logo" alt="LSU" />
+  </header>
+
+  <main class="main">
+    <section id="tickets" class="tab-panel active">
+      <div id="carousel" class="carousel"></div>
+      <div id="dots" class="dots"></div>
+    </section>
+
+    <section id="history" class="tab-panel">
+      <h2>History</h2>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <section id="account" class="tab-panel">
+      <div class="account-header">
+        <h2>Account</h2>
+        <button id="acctEditBtn" class="acct-edit-btn" type="button">Edit</button>
+      </div>
+      <h2>Account</h2>
+      <div id="accountCard" class="card"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tickets">
+      <img src="assets/icon-home.svg" alt="" class="nav-icon" /><span>Tickets</span>
+    </button>
+    <button class="nav-btn" data-tab="history">
+      <img src="assets/icon-history.svg" alt="" class="nav-icon" /><span>History</span>
+    </button>
+    <button class="nav-btn" data-tab="account">
+      <img src="assets/icon-account.svg" alt="" class="nav-icon" /><span>Account</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Transfer Modal -->
+  <dialog id="transferModal">
+    <form method="dialog" id="transferForm">
+      <h3>Transfer Ticket</h3>
+      <label>Recipient Name<input name="name" required /></label>
+      <label>Email<input type="email" name="email" required /></label>
+      <label>Phone<input name="phone" required /></label>
+      <menu>
+        <button value="cancel">Cancel</button>
+        <button value="submit" class="primary">Send</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <!-- Edit Modal -->
+  <dialog id="editModal">
+    <form method="dialog" id="editForm">
+      <h3>Edit Ticket</h3>
+      <label>Event Name<input name="title" required /></label>
+      <label>Date<input name="date" required /></label>
+      <label>Time<input name="time" required /></label>
+      <label>Location<input name="location" required /></label>
+      <label>Section<input name="sec" required /></label>
+      <label>Row<input name="row" required /></label>
+      <label>Seat<input name="seat" required /></label>
+      <label>Ticket Count
+        <select name="count">
+          <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+        </select>
+      </label>
+      <menu>
+        <button value="cancel">Cancel</button>
+        <button value="submit" class="primary">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="acctEditModal">
+    <form method="dialog" id="acctEditForm">
+      <h3>Edit Account</h3>
+      <label>Name<input name="name" required /></label>
+      <label>Email<input type="email" name="email" required /></label>
+      <label>Phone<input name="phone" required /></label>
+      <label>Status
+        <select name="status">
+          <option>Verified</option>
+          <option>Pending</option>
+          <option>Blocked</option>
+        </select>
+      </label>
+      <menu>
+        <button value="cancel">Cancel</button>
+        <button value="submit" class="primary">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+</body>
+</html>
